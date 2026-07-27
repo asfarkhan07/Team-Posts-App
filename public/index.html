@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Messaging App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Auth Section -->
+    <div id="auth-section" class="container">
+      <div class="auth-box">
+        <h1>Team Messaging</h1>
+        <div class="auth-toggle">
+          <button id="login-btn" class="tab active">Login</button>
+          <button id="register-btn" class="tab">Register</button>
+        </div>
+
+        <div id="login-form" class="auth-form active">
+          <input type="email" id="login-email" placeholder="Email" required>
+          <input type="password" id="login-password" placeholder="Password" required>
+          <button onclick="login()">Login</button>
+          <p id="login-error" class="error"></p>
+        </div>
+
+        <div id="register-form" class="auth-form">
+          <input type="text" id="register-username" placeholder="Username" required>
+          <input type="email" id="register-email" placeholder="Email" required>
+          <input type="password" id="register-password" placeholder="Password" required>
+          <input type="text" id="register-team" placeholder="Team Name (optional)">
+          <button onclick="register()">Register</button>
+          <p id="register-error" class="error"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main App Section -->
+    <div id="main-section" class="hidden">
+      <nav class="navbar">
+        <div class="nav-left">
+          <h2>Team Messaging</h2>
+          <span id="team-name" class="team-badge"></span>
+        </div>
+        <div class="nav-right">
+          <span id="username-display"></span>
+          <button onclick="logout()" class="logout-btn">Logout</button>
+        </div>
+      </nav>
+
+      <div class="container main-container">
+        <!-- Create Post -->
+        <div class="create-post">
+          <h3>Share with Team</h3>
+          <input type="text" id="post-title" placeholder="Title..." required>
+          <textarea id="post-description" placeholder="Description..." rows="3"></textarea>
+          <div class="upload-section">
+            <input type="file" id="post-image" accept="image/*" onchange="previewImage()">
+            <img id="image-preview" src="" alt="Preview" class="hidden">
+          </div>
+          <button onclick="createPost()" class="create-btn">Post</button>
+          <p id="post-error" class="error"></p>
+        </div>
+
+        <!-- Posts Feed -->
+        <div id="posts-feed" class="posts-feed">
+          <p class="loading">Loading posts...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
